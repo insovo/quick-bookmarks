@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <h1 class="popup-title">&#x1F4CC; 快捷面板</h1>
+
+    <div id="connected-view" style="display:none">
+      <div class="field">
+        <label class="label">标题</label>
+        <input class="input" id="pin-title" placeholder="自动获取">
+      </div>
+      <div class="field">
+        <label class="label">网址</label>
+        <div class="url-display" id="pin-url"></div>
+      </div>
+      <button class="btn-pin" id="btn-pin">添加到快捷面板</button>
+      <div class="msg" id="msg"></div>
+    </div>
+
+    <div id="disconnected-view" style="display:none">
+      <div class="status-badge disconnected">
+        <span class="dot"></span> 未连接 uTools
+      </div>
+      <p class="hint">请确保 uTools 快捷面板插件已启动</p>
+    </div>
+
+    <div class="status-bar" id="status-bar"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

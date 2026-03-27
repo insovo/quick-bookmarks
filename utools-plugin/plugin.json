@@ -1,0 +1,28 @@
+{
+  "logo": "logo.png",
+  "main": "index.html",
+  "preload": "preload.js",
+  "pluginSetting": {
+    "single": true,
+    "height": 500
+  },
+  "features": [
+    {
+      "code": "quick-panel",
+      "explain": "打开快捷面板",
+      "cmds": ["快捷面板", "书签", "bookmark", "bm"]
+    },
+    {
+      "code": "search-all",
+      "explain": "搜索书签和历史",
+      "cmds": [
+        {
+          "type": "over",
+          "label": "搜索书签/历史",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      ]
+    }
+  ]
+}
