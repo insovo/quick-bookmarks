@@ -1,4 +1,4 @@
-// background.js — Service Worker for QuickPanel Connector
+// background.js — Service Worker for Quick Bookmarks Connector
 
 const API_BASE = 'http://127.0.0.1:9527';
 const HISTORY_SYNC_INTERVAL = 5 * 60 * 1000;
@@ -31,7 +31,7 @@ async function checkHealth() {
     if (!isConnected) {
       isConnected = true;
       chrome.action.setBadgeText({ text: '' });
-      console.log('Connected to QuickPanel');
+      console.log('Connected to Quick Bookmarks');
       // 刚连上，立即同步数据
       syncAllBookmarks();
       syncRecentHistory();
@@ -43,7 +43,7 @@ async function checkHealth() {
       isConnected = false;
       chrome.action.setBadgeText({ text: '!' });
       chrome.action.setBadgeBackgroundColor({ color: '#ef4444' });
-      console.log('Disconnected from QuickPanel');
+      console.log('Disconnected from Quick Bookmarks');
     }
     // 断线后用更短的间隔重试
     scheduleHealthCheck(RECONNECT_INTERVAL);
@@ -123,16 +123,16 @@ async function syncRecentHistory() {
 
 chrome.runtime.onInstalled.addListener(function() {
   chrome.contextMenus.create({
-    id: 'pin-to-quickpanel',
-    title: '添加到快捷面板',
+    id: 'pin-to-quick-bookmarks',
+    title: '添加到 Quick Bookmarks',
     contexts: ['page'],
   });
 });
 
 chrome.contextMenus.onClicked.addListener(async function(info, tab) {
-  if (info.menuItemId === 'pin-to-quickpanel' && tab) {
+  if (info.menuItemId === 'pin-to-quick-bookmarks' && tab) {
     if (!isConnected) {
-      console.warn('Not connected to QuickPanel');
+      console.warn('Not connected to Quick Bookmarks');
       return;
     }
     try {

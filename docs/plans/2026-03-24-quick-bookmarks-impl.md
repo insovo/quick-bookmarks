@@ -1,8 +1,8 @@
-# QuickPanel Implementation Plan
+# Quick Bookmarks Implementation Plan
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** Build a uTools quick panel plugin with a companion Chrome extension for managing pinned links and searching bookmarks/history.
+**Goal:** Build a uTools Quick Bookmarks plugin with a companion Chrome extension for managing pinned links and searching bookmarks/history.
 
 **Architecture:** Two independent projects — a uTools plugin (Vanilla JS + preload HTTP Server + uTools DB) and a Chrome MV3 extension. Communication via localhost:9527 HTTP API.
 
@@ -36,9 +36,9 @@ mkdir -p utools-plugin/assets/icons
   },
   "features": [
     {
-      "code": "quick-panel",
-      "explain": "打开快捷面板",
-      "cmds": ["快捷面板", "书签", "bookmark", "bm"]
+      "code": "quick-bookmarks",
+      "explain": "打开 Quick Bookmarks",
+      "cmds": ["Quick Bookmarks", "quick bookmarks", "quick-bookmarks", "书签", "bookmark", "bm", "快捷面板"]
     },
     {
       "code": "search-all",
@@ -64,7 +64,7 @@ mkdir -p utools-plugin/assets/icons
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QuickPanel</title>
+  <title>Quick Bookmarks</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -287,7 +287,7 @@ function startServer() {
   });
 
   server.listen(port, '127.0.0.1', () => {
-    console.log(`QuickPanel server running on http://127.0.0.1:${port}`);
+    console.log(`Quick Bookmarks server running on http://127.0.0.1:${port}`);
   });
 
   server.on('error', (err) => {
@@ -1332,9 +1332,9 @@ mkdir -p chrome-extension/popup chrome-extension/icons
 ```json
 {
   "manifest_version": 3,
-  "name": "QuickPanel Connector",
+  "name": "Quick Bookmarks Connector",
   "version": "1.0.0",
-  "description": "为 uTools 快捷面板提供书签和历史数据",
+  "description": "为 uTools Quick Bookmarks 提供书签和历史数据",
   "permissions": [
     "bookmarks",
     "history",
@@ -1363,7 +1363,7 @@ mkdir -p chrome-extension/popup chrome-extension/icons
 **Step 3: Write background.js**
 
 ```js
-// background.js — Service Worker for QuickPanel Connector
+// background.js — Service Worker for Quick Bookmarks Connector
 
 const API_BASE = 'http://127.0.0.1:9527';
 const HISTORY_SYNC_INTERVAL = 5 * 60 * 1000; // 5 minutes
@@ -1474,16 +1474,16 @@ async function syncRecentHistory() {
 // === Context Menu: Pin current page ===
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({
-    id: 'pin-to-quickpanel',
-    title: '添加到快捷面板',
+    id: 'pin-to-quick-bookmarks',
+    title: '添加到 Quick Bookmarks',
     contexts: ['page'],
   });
 });
 
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
-  if (info.menuItemId === 'pin-to-quickpanel' && tab) {
+  if (info.menuItemId === 'pin-to-quick-bookmarks' && tab) {
     if (!isConnected) {
-      console.warn('Not connected to QuickPanel');
+      console.warn('Not connected to Quick Bookmarks');
       return;
     }
     try {
@@ -1568,7 +1568,7 @@ git commit -m "feat: scaffold Chrome extension with bookmark/history sync and pi
 </head>
 <body>
   <div class="popup">
-    <h1 class="popup-title">&#x1F4CC; 快捷面板</h1>
+    <h1 class="popup-title">&#x1F4CC; Quick Bookmarks</h1>
 
     <div id="connected-view" style="display:none">
       <div class="field">
@@ -1579,7 +1579,7 @@ git commit -m "feat: scaffold Chrome extension with bookmark/history sync and pi
         <label class="label">网址</label>
         <div class="url-display" id="pin-url"></div>
       </div>
-      <button class="btn-pin" id="btn-pin">添加到快捷面板</button>
+      <button class="btn-pin" id="btn-pin">添加到 Quick Bookmarks</button>
       <div class="msg" id="msg"></div>
     </div>
 
@@ -1587,7 +1587,7 @@ git commit -m "feat: scaffold Chrome extension with bookmark/history sync and pi
       <div class="status-badge disconnected">
         <span class="dot"></span> 未连接 uTools
       </div>
-      <p class="hint">请确保 uTools 快捷面板插件已启动</p>
+      <p class="hint">请确保 uTools Quick Bookmarks 插件已启动</p>
     </div>
 
     <div class="status-bar" id="status-bar"></div>
@@ -1755,7 +1755,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }, (res) => {
         if (res && res.ok) {
           msg.className = 'msg success';
-          msg.textContent = '已添加到快捷面板 ✓';
+          msg.textContent = '已添加到 Quick Bookmarks ✓';
           setTimeout(() => window.close(), 1000);
         } else {
           msg.className = 'msg error';
@@ -1848,7 +1848,7 @@ git commit -m "feat: add placeholder icons for plugin and extension"
 **Step 1: Manual test checklist for uTools plugin**
 
 1. Open uTools Developer Tools → select `utools-plugin/plugin.json`
-2. Type "bm" or "快捷面板" → panel should appear with search box + empty pins grid
+2. Type "bm" or "Quick Bookmarks" → panel should appear with search box + empty pins grid
 3. Click "+" to add a pin → modal appears, enter URL → pin appears in grid
 4. Right-click pin → context menu (edit/move/delete) works
 5. Type in search box → results filter correctly
@@ -1859,7 +1859,7 @@ git commit -m "feat: add placeholder icons for plugin and extension"
 1. Load `chrome-extension/` as unpacked extension in `chrome://extensions`
 2. Click extension icon → popup shows connection status
 3. If uTools plugin is running → shows "已连接", fill in title, click "添加"
-4. Right-click any page → "添加到快捷面板" context menu works
+4. Right-click any page → "添加到 Quick Bookmarks" context menu works
 5. Bookmarks should sync on extension load
 6. History syncs every 5 minutes
 

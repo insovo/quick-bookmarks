@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "QuickPanel Connector",
+  "name": "Quick Bookmarks Connector",
   "version": "1.0.0",
-  "description": "为 uTools 快捷面板提供书签和历史数据",
+  "description": "为 uTools Quick Bookmarks 提供书签与历史记录同步",
   "permissions": [
     "bookmarks",
     "history",

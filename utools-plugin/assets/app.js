@@ -157,7 +157,7 @@
       return renderPinCard(item.data, false);
     }).join('') + renderAddCard();
 
-    html += renderSection('&#x1F4CC; 快捷面板', gridItems.length,
+    html += renderSection('&#x1F4CC; Quick Bookmarks', gridItems.length,
       '<div class="pin-grid-container">' +
         '<div class="pin-grid-wrapper' + (gridExpanded ? '' : ' collapsed') + '" id="pin-grid-wrapper">' +
           '<div class="pin-grid" id="main-grid">' + cards + '</div>' +
@@ -1017,7 +1017,7 @@
     if (typeof utools === 'undefined') return;
     var file = utools.showSaveDialog({
       title: '导出置顶链接',
-      defaultPath: 'quickpanel-bookmarks.html',
+      defaultPath: 'quick-bookmarks.html',
       filters: [{ name: 'HTML', extensions: ['html'] }],
     });
     if (file) {

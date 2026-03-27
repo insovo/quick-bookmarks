@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', function() {
       }, function(res) {
         if (res && res.ok) {
           msg.className = 'msg success';
-          msg.textContent = '已添加到快捷面板 ✓';
+          msg.textContent = '已添加到 Quick Bookmarks ✓';
           setTimeout(function() { window.close(); }, 1000);
         } else {
           msg.className = 'msg error';

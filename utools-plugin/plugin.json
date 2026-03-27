@@ -8,9 +8,9 @@
   },
   "features": [
     {
-      "code": "quick-panel",
-      "explain": "打开快捷面板",
-      "cmds": ["快捷面板", "书签", "bookmark", "bm"]
+      "code": "quick-bookmarks",
+      "explain": "打开 Quick Bookmarks",
+      "cmds": ["Quick Bookmarks", "quick bookmarks", "quick-bookmarks", "书签", "bookmark", "bm", "快捷面板"]
     },
     {
       "code": "search-all",

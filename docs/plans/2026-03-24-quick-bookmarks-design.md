@@ -1,11 +1,11 @@
-# QuickPanel - uTools 快捷面板插件设计文档
+# Quick Bookmarks 设计文档
 
 > 日期：2026-03-24（更新：2026-03-25）
 > 状态：已实现
 
 ## 一、项目概述
 
-基于 uTools 的快捷面板插件，通过关键字触发打开面板，提供：
+Quick Bookmarks 是一个基于 uTools 的书签面板插件，通过关键字触发打开面板，提供：
 - 手动置顶的网页链接管理（自动获取网页标题和 favicon，可自定义名称和图标）
 - **分组管理**：将链接归入文件夹式分组，支持拖拽排序
 - **批量导入**：从浏览器导出的书签 HTML 文件批量导入（支持 WeTab、Chrome、Edge 等）
@@ -77,9 +77,9 @@ utools-plugin/
   },
   "features": [
     {
-      "code": "quick-panel",
-      "explain": "打开快捷面板",
-      "cmds": ["快捷面板", "书签", "bookmark", "bm"]
+      "code": "quick-bookmarks",
+      "explain": "打开 Quick Bookmarks",
+      "cmds": ["Quick Bookmarks", "quick bookmarks", "quick-bookmarks", "书签", "bookmark", "bm", "快捷面板"]
     },
     {
       "code": "search-all",
@@ -98,7 +98,7 @@ utools-plugin/
 ```
 
 **两个功能入口：**
-- `quick-panel`：关键字触发（输入 "bm"、"书签" 等），打开完整面板
+- `quick-bookmarks`：关键字触发（输入 "bm"、"书签" 等），打开完整面板
 - `search-all`：输入任意文字直接搜索书签/历史，更快捷
 
 ### 4.3 preload.js 架构
@@ -185,7 +185,7 @@ preload.js
 | renderSearchResults() | 搜索视图：按分类分组展示匹配结果 |
 | bindEvents() | 点击打开链接 / 点击分组展开 / 右键菜单 / 添加按钮 |
 | setupMainGridDrag() | iPhone 风格拖拽：Pointer Events + 位移动画 + 重合分组 |
-| setupExpandBtn() | 快捷面板 2 行折叠 + 展开/收起按钮 |
+| setupExpandBtn() | Quick Bookmarks 的 2 行折叠 + 展开/收起按钮 |
 | bindGroupDragEvents() | 分组展开视图内的拖拽排序（HTML5 DnD），支持拖出分组（拖到遮罩区域松手 = 移出分组） |
 | showGroupExpand() | 分组展开弹窗：显示组内所有 pin，支持拖拽排序和右键操作，点击分组名可 inline 重命名 |
 | positionContextMenu() | 右键菜单智能定位：先插入 DOM 获取实际尺寸，自动避免被窗口边缘遮挡 |
@@ -210,9 +210,9 @@ preload.js
 - Favicon 加载失败时自动降级为首字母 + 彩色背景占位图
 - 所有 HTML 拼接均使用 `escapeHtml()` 防 XSS
 
-### 4.6 快捷面板折叠/展开
+### 4.6 Quick Bookmarks折叠/展开
 
-快捷面板默认只显示 2 行，超出内容隐藏，右下角提供展开按钮。
+Quick Bookmarks 默认只显示 2 行，超出内容隐藏，右下角提供展开按钮。
 
 **折叠状态（默认）：**
 - 面板高度限制 `max-height: 166px`（约 2 行卡片 + 间距）
@@ -349,7 +349,7 @@ preload.js
 
 **导出功能：**
 
-1. 点击「导出」按钮 → `utools.showSaveDialog()` 选择保存路径（默认文件名 `quickpanel-bookmarks.html`）
+1. 点击「导出」按钮 → `utools.showSaveDialog()` 选择保存路径（默认文件名 `quick-bookmarks.html`）
 2. `exportBookmarkHtml()` 生成标准 Netscape Bookmark HTML：
    - 独立 pin 平铺在根目录
    - 分组导出为 `<H3>` + `<DL>` 文件夹结构
@@ -382,9 +382,9 @@ chrome-extension/
 ```json
 {
   "manifest_version": 3,
-  "name": "QuickPanel Connector",
+  "name": "Quick Bookmarks Connector",
   "version": "1.0.0",
-  "description": "为 uTools 快捷面板提供书签和历史数据",
+  "description": "为 uTools Quick Bookmarks 提供书签和历史数据",
   "permissions": ["bookmarks", "history", "activeTab", "contextMenus"],
   "background": { "service_worker": "background.js" },
   "action": {
@@ -401,7 +401,7 @@ chrome-extension/
 | 心跳检测 | 每 10s `GET /api/health`（5s 超时），断线后 3s 快速重试，连上后恢复 10s 间隔 |
 | 书签同步 | 启动时全量推送 `POST /api/sync/bookmarks`，监听 `onCreated/onRemoved/onChanged` 增量触发 |
 | 历史同步 | 每 5 分钟拉取最近 7 天 200 条历史 `POST /api/sync/history` |
-| 一键收藏 | 右键菜单 "添加到快捷面板" → `POST /api/pin` |
+| 一键收藏 | 右键菜单 "添加到 Quick Bookmarks" → `POST /api/pin` |
 | Popup 通信 | `chrome.runtime.onMessage` 处理 `getStatus` 和 `pinCurrentTab` |
 | 自动重连 | 断线后自动以 3s 间隔重试，连上后立即触发全量同步 |
 
@@ -416,19 +416,19 @@ chrome-extension/
 
 ```
 ┌─────────────────────────┐
-│  📌 快捷面板             │
+│  📌 Quick Bookmarks             │
 │                         │
 │  标题: [自动填充，可编辑] │
 │  网址: example.com       │ ← 只读显示
 │                         │
-│  [添加到快捷面板]        │ ← 点击后 1s 自动关闭
+│  [添加到 Quick Bookmarks]        │ ← 点击后 1s 自动关闭
 │                         │
 │  ● 已连接 / ● 未连接    │ ← 实时状态指示
 └─────────────────────────┘
 ```
 
 - 已连接 → 显示当前页面信息和收藏按钮
-- 未连接 → 提示 "请确保 uTools 快捷面板插件已启动"
+- 未连接 → 提示 "请确保 uTools Quick Bookmarks 插件已启动"
 
 ## 六、UI 设计
 
@@ -449,7 +449,7 @@ chrome-extension/
 │ [BM] [书签 ×]  搜索书签、历史、链接...              │ ← SubInput
 ├─────────────────────────────────────────────────────┤
 │                                                     │
-│  📌 快捷面板 (12) ────────────────────────────────  │
+│  📌 Quick Bookmarks (12) ────────────────────────────────  │
 │  ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐       │  ← 第 1 行
 │  │ 🌐 │ │🔲🔲│ │ 🐙 │ │🔲🔲│ │ 📊 │ │ 📝 │       │
 │  │公司 │ │🔲🔲│ │Git │ │🔲🔲│ │飞书 │ │Docs│       │
@@ -468,7 +468,7 @@ chrome-extension/
 
 **展开状态（点击展开按钮后显示全部）：**
 ```
-│  📌 快捷面板 (12) ────────────────────────────────  │
+│  📌 Quick Bookmarks (12) ────────────────────────────────  │
 │  ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐       │
 │  │ 🌐 │ │🔲🔲│ │ 🐙 │ │🔲🔲│ │ 📊 │ │ 📝 │       │
 │  └────┘ └────┘ └────┘ └────┘ └────┘ └────┘       │
@@ -545,7 +545,7 @@ chrome-extension/
 | 导入/导出按钮 | 添加弹窗左下角，紫色描边，并排显示 |
 | 弹窗 | 居中 + 半透明遮罩，点击遮罩关闭 |
 | **折叠/展开** | |
-| 默认折叠 | 快捷面板仅显示 2 行（`max-height: 166px`），底部渐变遮罩 |
+| 默认折叠 | Quick Bookmarks 仅显示 2 行（`max-height: 166px`），底部渐变遮罩 |
 | 展开按钮 | 右下角 `展开 ▼` / `收起 ▲`，hover 变 accent 色 |
 | 收起滚动 | 点击「收起」后自动 `scrollIntoView` 回到面板顶部 |
 | 展开动画 | `max-height` transition 300ms ease |
@@ -704,9 +704,9 @@ chrome-extension/
 
 | 操作 | 方式 |
 |------|------|
-| 打开面板 | uTools 搜索框输入 `bm`、`书签`、`bookmark`、`快捷面板` |
+| 打开面板 | uTools 搜索框输入 `Quick Bookmarks`、`quick bookmarks`、`quick-bookmarks`、`书签`、`bookmark`、`bm`，兼容旧别名 `快捷面板` |
 | 搜索 | 打开面板后直接在 uTools 顶栏输入框输入关键词 |
-| 添加置顶链接 | 面板中点击 "+" 卡片，或浏览器中右键 → "添加到快捷面板"，或点击扩展图标 |
+| 添加置顶链接 | 面板中点击 "+" 卡片，或浏览器中右键 → "添加到 Quick Bookmarks"，或点击扩展图标 |
 | 批量导入 | 点击 "+" → 左下角「导入书签」→ 选择 HTML 文件 → 自动按文件夹创建分组 |
 | 编辑置顶链接 | 右键点击 Pin 卡片 → "编辑"，可修改名称和图标 URL |
 | 拖拽排序 | 长按并拖动 Pin/分组卡片到目标位置松开 |
